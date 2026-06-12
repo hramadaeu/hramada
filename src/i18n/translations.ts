@@ -16,7 +16,7 @@ export interface Translation {
 
 export const translations: Record<Locale, Translation> = {
   en: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Building the Infrastructure of Solidarity",
       subheading:
@@ -25,7 +25,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   be: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Будуем інфраструктуру салідарнасці",
       subheading:
@@ -34,7 +34,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   pl: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Budujemy infrastrukturę solidarności",
       subheading:
@@ -43,7 +43,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   ru: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Строим инфраструктуру солидарности",
       subheading:
@@ -52,7 +52,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   fr: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Construire l'infrastructure de la solidarité",
       subheading:
@@ -61,7 +61,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   es: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Construyendo la infraestructura de la solidaridad",
       subheading:
@@ -70,7 +70,7 @@ export const translations: Record<Locale, Translation> = {
     },
   },
   de: {
-    nav: { logo: "FOUNDATION", lang: "En / By" },
+    nav: { logo: "FOUNDATION HRAMADA", lang: "En / By" },
     hero: {
       heading: "Die Infrastruktur der Solidarität aufbauen",
       subheading:

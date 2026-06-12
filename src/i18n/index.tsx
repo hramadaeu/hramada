@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale, Translation } from "./translations";
-import { translations } from "./translations";
+import { translations, locales } from "./translations";
 
 interface I18nContextValue {
   locale: Locale;
@@ -38,4 +38,4 @@ export function useI18n() {
   return ctx;
 }
 
-export { type Locale, type Translation } from "./translations";
+export { type Locale, type Translation, locales } from "./translations";
