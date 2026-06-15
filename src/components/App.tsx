@@ -3,13 +3,14 @@ import SystemPageWrapper from "./SystemPageWrapper";
 import HeroSection from "./HeroSection";
 import NetworkSection from "./NetworkSection";
 import Footer from "./Footer";
-
 export default function App() {
   return (
     <SystemPageWrapper>
       <I18nProvider>
-        <HeroSection />
-        <NetworkSection />
+        <main>
+          <HeroSection />
+          <NetworkSection />
+        </main>
         <Footer />
       </I18nProvider>
     </SystemPageWrapper>

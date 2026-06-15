@@ -87,7 +87,7 @@ export const translations: Record<Locale, Translation> = {
       statusInactive: "неактыўны // прыватны",
     },
     solidarity: {
-      cities: ["Варшава", "Брэст", "Мінск", "Віцебск", "Вільнюс", "Люблін"],
+      cities: ["Варшава", "Брэст", "Мінск", "Віцебск", "Вільня", "Люблін"],
       poetry: "*КАЛІ ШЛЯХ ПРЫГОЖЫ НЕ СПЫТВАЙ КУДЫ ЁН ВЯДЗЕ",
     },
     footer: {

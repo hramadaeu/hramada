@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ACCENT } from "../constants/colors";
 import { useI18n } from "../i18n";
+import Divider from "./Divider";
 
 export default function SolidarityMap({ embedded }: { embedded?: boolean }) {
   const { t } = useI18n();
@@ -70,30 +71,30 @@ export default function SolidarityMap({ embedded }: { embedded?: boolean }) {
             cy={c.y}
             r={5}
             fill="none"
-            stroke="#1C1B1E"
+            stroke="var(--color-text)"
             strokeWidth={0.5}
             opacity={0.25}
             initial={{ scale: 1, opacity: 0.25 }}
             whileInView={{ scale: [1, 1.4, 1], opacity: [0.25, 0.08, 0.25] }}
             viewport={{ once: true }}
-            transition={{ duration: 3, ease: "easeInOut", repeat: Infinity, delay: 0.8 }}
+            transition={{ duration: 3, ease: "easeInOut", repeat: 1, delay: 0.8 }}
           />
           <motion.circle
             cx={c.x}
             cy={c.y}
             r={9}
-            fill="#EFECE4"
+            fill="var(--color-surface)"
             initial={{ scale: 0, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
           />
-          <circle cx={c.x} cy={c.y} r={2.5} fill="#1C1B1E" opacity={0.6} />
+          <circle cx={c.x} cy={c.y} r={2.5} fill="var(--color-text)" opacity={0.6} />
           <text
             x={c.labelX}
             y={c.y + 3.5}
             textAnchor={c.labelAnchor === "end" ? "end" : "start"}
-            fill="#6B6A6F"
+            fill="var(--color-muted)"
             fontFamily="JetBrains Mono, monospace"
             fontSize="11"
             letterSpacing="0.15em"
@@ -109,7 +110,7 @@ export default function SolidarityMap({ embedded }: { embedded?: boolean }) {
         textAnchor="middle"
         fontFamily="Inter, sans-serif"
         fontSize="13"
-        fill="#6B6A6F"
+        fill="var(--color-muted)"
         letterSpacing="0.08em"
         className="select-none"
       >
@@ -124,14 +125,12 @@ export default function SolidarityMap({ embedded }: { embedded?: boolean }) {
 
   return (
     <section className="relative w-full bg-surface overflow-hidden blueprint-grid">
-      <div className="relative w-full h-[1.5px]">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-text/15 to-transparent" />
-      </div>
+      <Divider muted />
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
         <div className="flex justify-center">{svg}</div>
-        <p className="mt-4 font-mono text-[11px] tracking-[0.15em] text-coral/80 text-center uppercase">
+        <h3 className="mt-4 font-mono text-[11px] tracking-[0.15em] text-coral/80 text-center uppercase">
           _solidarity_map // 6 cities
-        </p>
+        </h3>
       </div>
     </section>
   );

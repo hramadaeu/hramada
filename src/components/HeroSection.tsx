@@ -42,7 +42,7 @@ export default function HeroSection() {
         }}
       />
 
-      <Navbar />
+      <header><Navbar /></header>
 
       <div className="relative z-10 flex h-full flex-col justify-center px-6 md:px-0 pt-14">
         <div className="ml-6 md:ml-24 lg:ml-32 max-w-3xl">

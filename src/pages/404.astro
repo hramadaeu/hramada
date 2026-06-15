@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/globals.css";
+---
+
+<BaseLayout title="404 — Not Found | Hramada">
+  <main className="min-h-screen flex flex-col items-center justify-center bg-surface px-6 blueprint-grid">
+    <span class="font-mono text-[11px] tracking-[0.15em] text-coral/80 uppercase mb-6">
+      _error.404
+    </span>
+    <h1 className="font-sans text-[clamp(2.8rem,9vw,6.5rem)] font-bold text-text leading-[1.1] tracking-[-0.02em] text-center uppercase">
+      PAGE NOT<br />FOUND
+    </h1>
+    <p className="mt-4 max-w-xl text-center text-base leading-relaxed text-muted">
+      The page you are looking for does not exist or has been moved.
+    </p>
+    <a
+      href="/"
+      className="mt-10 inline-flex items-center gap-2 rounded-lg border border-terracotta bg-terracotta px-7 py-3 text-sm font-medium text-white tracking-wider uppercase transition-all duration-500 hover:bg-umber hover:border-umber"
+    >
+      <span>Return Home</span>
+      <span>→</span>
+    </a>
+  </main>
+</BaseLayout>

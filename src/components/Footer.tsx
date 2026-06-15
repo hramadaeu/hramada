@@ -1,16 +1,16 @@
-import { useI18n, locales, type Locale, localeLabels } from "../i18n";
+import { useI18n } from "../i18n";
+import LocaleSwitcher from "./LocaleSwitcher";
+import Divider from "./Divider";
 
 const githubLink = "https://github.com/hramadaeu";
 const emailLink = "mailto:info@hramada.eu";
 
 export default function Footer() {
-  const { t, locale, setLocale } = useI18n();
+  const { t } = useI18n();
 
   return (
     <footer className="relative w-full bg-surface overflow-hidden blueprint-grid">
-      <div className="relative w-full h-[1.5px]">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-text/15 to-transparent" />
-      </div>
+      <Divider muted />
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
@@ -19,39 +19,23 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            {locales.map((code, i) => (
-              <span key={code} className="flex items-center gap-3">
-                <button
-                  onClick={() => setLocale(code)}
-                  className={`font-mono text-[10px] tracking-[0.2em] uppercase transition-colors duration-200 ${
-                    code === locale
-                      ? "text-text/80"
-                      : "text-muted/30 hover:text-text/50"
-                  }`}
-                >
-                  {localeLabels[code]}
-                </button>
-                {i < locales.length - 1 && (
-                  <span className="text-border/25 text-[6px]">&#x25C6;</span>
-                )}
-              </span>
-            ))}
-          </div>
+          <LocaleSwitcher />
 
           <div className="flex items-center gap-6">
             <a
               href={githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[10px] tracking-[0.2em] text-muted/50 uppercase transition-colors duration-300 hover:text-text/70"
+              aria-label="Foundation Hramada on GitHub (opens in new tab)"
+              className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase transition-colors duration-300 hover:text-text/90"
             >
               GitHub
             </a>
             <span className="text-border/40 text-[8px]">&#x25C6;</span>
             <a
               href={emailLink}
-              className="font-mono text-[10px] tracking-[0.2em] text-muted/50 uppercase transition-colors duration-300 hover:text-text/70"
+              aria-label="Connect via email — info@hramada.eu"
+              className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase transition-colors duration-300 hover:text-text/90"
             >
               Connect
             </a>

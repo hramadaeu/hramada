@@ -12,18 +12,29 @@ const { title = "Hramada — Infrastructure of Solidarity" } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Hramada — Building the infrastructure of solidarity. Uniting Belarusian progressive and social-democratic initiatives." />
+    <meta name="keywords" content="Belarus, solidarity, democracy, human rights, progressive, social-democratic, network" />
+    <meta name="author" content="Foundation Hramada" />
     <meta property="og:title" content="Hramada" />
     <meta property="og:description" content="Building the infrastructure of solidarity." />
     <meta property="og:url" content="https://hramada.eu" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://hramada.eu/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hramada" />
+    <meta name="twitter:description" content="Building the infrastructure of solidarity." />
+    <link rel="canonical" href="https://hramada.eu" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Foundation Hramada",
+      "url": "https://hramada.eu",
+      "description": "Building the infrastructure of solidarity. Uniting Belarusian progressive and social-democratic initiatives.",
+      "email": "info@hramada.eu",
+    })} />
   </head>
   <body>
     <slot />

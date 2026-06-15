@@ -9,15 +9,15 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@tailwindcss/postcss": "^4.3.0",
     "astro": "^5.18.2",
-    "clsx": "^2.1.0",
     "framer-motion": "^12.10.0",
     "postcss": "^8.5.15",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwind-merge": "^3.2.0",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
