@@ -1,9 +1,8 @@
 import { useRef, useEffect, useCallback } from "react";
+import { INK_COLORS } from "../constants/colors";
 
-const TEAL = { r: 74, g: 144, b: 164 };
-const TERRACOTTA = { r: 200, g: 124, b: 94 };
-const NODE_COUNT = 100;
-const CONNECTION_DIST = 200;
+const NODE_COUNT = 300;
+const CONNECTION_DIST = 180;
 const MOUSE_RADIUS = 160;
 const MOUSE_FORCE = 0.03;
 
@@ -13,13 +12,8 @@ interface Node {
   vx: number;
   vy: number;
   phase: number;
-}
-
-function lerpColor(t: number) {
-  const r = Math.round(TEAL.r + (TERRACOTTA.r - TEAL.r) * t);
-  const g = Math.round(TEAL.g + (TERRACOTTA.g - TEAL.g) * t);
-  const b = Math.round(TEAL.b + (TERRACOTTA.b - TEAL.b) * t);
-  return { r, g, b };
+  radius: number;
+  colorIdx: number;
 }
 
 export default function NetworkBackground() {
@@ -34,9 +28,11 @@ export default function NetworkBackground() {
       nodes.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
         phase: Math.random() * Math.PI * 2,
+        radius: 2 + Math.random() * 6,
+        colorIdx: Math.floor(Math.random() * INK_COLORS.length),
       });
     }
     return nodes;
@@ -45,7 +41,6 @@ export default function NetworkBackground() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -81,15 +76,12 @@ export default function NetworkBackground() {
 
       ctx.clearRect(0, 0, w, h);
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-
-        n.x += n.vx + Math.sin(time + n.phase) * 0.08;
-        n.y += n.vy + Math.cos(time + n.phase) * 0.08;
+      for (const n of nodes) {
+        n.x += n.vx + Math.sin(time * 0.3 + n.phase) * 0.06;
+        n.y += n.vy + Math.cos(time * 0.3 + n.phase) * 0.06;
 
         if (n.x < 0 || n.x > w) n.vx *= -1;
         if (n.y < 0 || n.y > h) n.vy *= -1;
-
         n.x = Math.max(0, Math.min(w, n.x));
         n.y = Math.max(0, Math.min(h, n.y));
 
@@ -103,26 +95,10 @@ export default function NetworkBackground() {
         }
 
         const speed = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-        if (speed > 1.2) {
-          n.vx = (n.vx / speed) * 1.2;
-          n.vy = (n.vy / speed) * 1.2;
+        if (speed > 1.0) {
+          n.vx = (n.vx / speed) * 1.0;
+          n.vy = (n.vy / speed) * 1.0;
         }
-
-        const colorLerp = (Math.sin(time * 0.3 + n.phase) + 1) / 2;
-        const col = lerpColor(colorLerp);
-
-        const gradient = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 5);
-        gradient.addColorStop(0, `rgba(${col.r}, ${col.g}, ${col.b}, 0.6)`);
-        gradient.addColorStop(1, `rgba(${col.r}, ${col.g}, ${col.b}, 0)`);
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${col.r}, ${col.g}, ${col.b}, 0.9)`;
-        ctx.fill();
       }
 
       for (let i = 0; i < nodes.length; i++) {
@@ -132,22 +108,42 @@ export default function NetworkBackground() {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-
           if (dist < CONNECTION_DIST) {
-            const alpha = (1 - dist / CONNECTION_DIST) * 0.25;
-            const cx = (a.x + b.x) / 2 + (b.y - a.y) * 0.15;
-            const cy = (a.y + b.y) / 2 - (b.x - a.x) * 0.15;
-            const colorLerp = (Math.sin(time * 0.2 + a.phase + b.phase) + 1) / 2;
-            const col = lerpColor(colorLerp);
-
+            const alpha = (1 - dist / CONNECTION_DIST) * 0.12;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
-            ctx.quadraticCurveTo(cx, cy, b.x, b.y);
-            ctx.strokeStyle = `rgba(${col.r}, ${col.g}, ${col.b}, ${alpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(28, 27, 30, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
+      }
+
+      for (const n of nodes) {
+        const c = INK_COLORS[n.colorIdx];
+        const r = n.radius;
+
+        const gradient = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 1.8);
+        gradient.addColorStop(0, `rgba(${c.r}, ${c.g}, ${c.b}, 0.45)`);
+        gradient.addColorStop(0.35, `rgba(${c.r}, ${c.g}, ${c.b}, 0.2)`);
+        gradient.addColorStop(1, `rgba(${c.r}, ${c.g}, ${c.b}, 0)`);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r * 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r * 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${c.r}, ${c.g}, ${c.b}, 0.75)`;
+        ctx.fill();
+      }
+
+      for (const n of nodes) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 1, 0, Math.PI * 2);
+        ctx.fillStyle = "#1C1B1E";
+        ctx.fill();
       }
 
       rafRef.current = requestAnimationFrame(animate);

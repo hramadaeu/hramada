@@ -14,7 +14,6 @@
     "astro": "^5.18.2",
     "clsx": "^2.1.0",
     "framer-motion": "^12.10.0",
-    "lucide-react": "^0.510.0",
     "postcss": "^8.5.15",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

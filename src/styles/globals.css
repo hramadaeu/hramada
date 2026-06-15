@@ -3,7 +3,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #f2efe9;
+  --color-surface: #efece4;
   --color-text: #1c1b1e;
   --color-coral: #ff414d;
   --color-terracotta: #c87c5e;
@@ -11,7 +11,14 @@
   --color-umber: #8b6f5e;
   --color-muted: #6b6a6f;
   --color-border: #d4cfc8;
+  --color-charcoal: #4a4a4a;
+  --color-dusty-rose: #c28b7b;
+  --color-slate: #6b7b8d;
+  --color-olive: #7a8b6f;
+  --color-sage: #417d5f;
+  --color-mustard: #d2aa3c;
   --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -51,9 +58,3 @@ body {
   background-size: 60px 60px;
 }
 
-.blueprint-grid-dense {
-  background-image:
-    linear-gradient(rgba(28, 27, 30, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(28, 27, 30, 0.025) 1px, transparent 1px);
-  background-size: 20px 20px;
-}

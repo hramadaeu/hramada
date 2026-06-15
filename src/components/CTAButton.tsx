@@ -10,7 +10,8 @@ export default function CTAButton({ className }: CTAButtonProps) {
   const { t } = useI18n();
 
   return (
-    <motion.button
+    <motion.a
+      href="mailto:info@hramada.eu"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 1.0, ease: "easeOut" }}
@@ -27,6 +28,6 @@ export default function CTAButton({ className }: CTAButtonProps) {
       <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">
         →
       </span>
-    </motion.button>
+    </motion.a>
   );
 }

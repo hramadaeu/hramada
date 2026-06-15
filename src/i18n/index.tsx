@@ -1,4 +1,4 @@
-import {
+﻿import {
   createContext,
   useContext,
   useState,
@@ -15,6 +15,10 @@ interface I18nContextValue {
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null);
+
+export const localeLabels: Record<Locale, string> = {
+  en: "En", be: "Be", pl: "Pl", ru: "Ru", fr: "Fr", es: "Es", de: "De",
+};
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
